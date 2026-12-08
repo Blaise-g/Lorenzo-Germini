@@ -74,13 +74,11 @@ export default function CvPage() {
             "pt-12 pb-24 print:max-w-none print:p-0",
           )}
         >
-          {/* The 2px rule is print-only. On paper it closes the document's
-            masthead against the body below it, which is what it was for. On
-            screen it used to sit under the address row and read as the end of
-            the header block; with the address now print-only it landed directly
-            beneath the buttons and read as a stray divider instead. The section
-            nav below carries its own rule, so nothing on screen needs this one. */}
-          <header className="cv-header border-b-ink pb-4 print:border-b-2 print:pb-2">
+          {/* No rule under the masthead on either medium. On screen the section
+            nav below carries its own; on paper the Profile heading's hairline
+            starts 12px lower, and a 2px rule stacked on a 1px one read as two
+            dividers for one boundary. */}
+          <header className="cv-header pb-4 print:pb-0">
             {/* No wrap on this row: the identity column shrinks around its text,
               so the toggle holds the document's top-right corner at every width
               — the corner the old justify-between column never reached, because
@@ -92,10 +90,10 @@ export default function CvPage() {
                 <p className="text-accent font-label text-xs font-semibold tracking-[0.16em] uppercase print:tracking-[0.08em]">
                   Curriculum vitae
                 </p>
-                <h1 className="font-display mt-2 text-4xl leading-none font-semibold tracking-tight sm:text-5xl print:mt-1 print:text-[28px]">
+                <h1 className="font-display mt-2 text-4xl leading-none font-semibold tracking-tight sm:text-5xl print:mt-1 print:text-[28px] print:tracking-normal">
                   {RESUME_DATA.name}
                 </h1>
-                <p className="text-body mt-2 max-w-2xl text-base leading-relaxed print:mt-1 print:text-[12px]">
+                <p className="text-body mt-2 max-w-2xl text-base leading-relaxed text-pretty print:mt-1 print:text-[12px]">
                   {RESUME_DATA.about}
                 </p>
                 <p className="text-faint mt-2 font-mono text-xs tabular-nums print:mt-1">
@@ -176,7 +174,7 @@ export default function CvPage() {
               `space-y-6`. A4 now fills 85% and 38%, Letter 90% and 41%, measured
               off the shipped PDF (`pdftotext -bbox`, deepest text `yMax` over
               page height). Re-measure that way, not in the browser. */}
-          <div className="mt-7 space-y-8 print:mt-3 print:space-y-7">
+          <div className="mt-7 space-y-8 print:mt-6 print:space-y-7">
             <CvSection id="cv-profile" title="Profile">
               <div className="text-body max-w-[74ch] space-y-3 text-sm leading-relaxed print:max-w-none print:space-y-1 print:text-[9pt] print:leading-[1.3]">
                 {RESUME_DATA.summary.split("\n\n").map((paragraph) => (
@@ -198,7 +196,7 @@ export default function CvPage() {
                       </h3>
                       {work.link ? (
                         <a
-                          className="text-accent touch-target font-mono text-xs font-semibold print:text-[9pt]"
+                          className="text-accent touch-target font-mono text-xs font-semibold print:static print:text-[9pt] print:after:hidden"
                           href={work.link}
                         >
                           {work.company}
@@ -208,21 +206,30 @@ export default function CvPage() {
                           {work.company}
                         </span>
                       )}
+                      {/* One span, so the location wraps with its dates instead
+                          of dropping to a line of its own under a long title. */}
                       <span className="text-faint font-mono text-xs tabular-nums print:text-[9pt]">
-                        {work.start} - {work.end}
-                      </span>
-                      <span className="text-faint font-mono text-xs print:text-[9pt]">
-                        {work.badges.join(" · ")}
+                        {[`${work.start} – ${work.end}`, ...work.badges].join(
+                          " · ",
+                        )}
                       </span>
                     </div>
-                    <ul className="text-body mt-2 space-y-1 text-sm leading-relaxed print:mt-1 print:space-y-0 print:text-[9pt] print:leading-[1.25]">
+                    <ul className="text-body mt-2 max-w-[74ch] space-y-1 text-sm leading-relaxed print:mt-1 print:max-w-none print:space-y-0 print:text-[9pt] print:leading-[1.25]">
                       {(typeof work.description === "string"
                         ? [work.description]
                         : work.description
                       ).map((description) => (
                         <li
                           key={description}
-                          className="relative pl-4 before:absolute before:left-0 before:content-['•']"
+                          /* Unpositioned on paper. Chromium paints positioned boxes in
+                             a later pass, and the PDF text stream follows paint
+                             order: with `relative` bullets and `.touch-target`
+                             company links, every role heading came out first, the
+                             linked companies and the bullets after them, so a
+                             parser reading the stream saw titles without
+                             employers. In print the marker hangs in the padding
+                             by a negative margin instead. */
+                          className="relative pl-4 before:absolute before:left-0 before:content-['•'] print:static print:before:static print:before:-ml-4 print:before:inline-block print:before:w-4"
                         >
                           {description}
                         </li>
@@ -243,7 +250,10 @@ export default function CvPage() {
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                       <h3 className="font-display text-lg leading-tight font-semibold print:text-[11pt]">
                         {project.link ? (
-                          <a className="touch-target" href={project.link.href}>
+                          <a
+                            className="touch-target print:static print:after:hidden"
+                            href={project.link.href}
+                          >
                             {project.title}
                           </a>
                         ) : (
@@ -254,7 +264,7 @@ export default function CvPage() {
                         {project.techStack.join(" · ")}
                       </p>
                     </div>
-                    <p className="text-body mt-1 text-sm leading-relaxed print:text-[9pt] print:leading-[1.25]">
+                    <p className="text-body mt-1 max-w-[74ch] text-sm leading-relaxed print:max-w-none print:text-[9pt] print:leading-[1.25]">
                       {project.description}
                     </p>
                   </article>
@@ -277,7 +287,7 @@ export default function CvPage() {
                         {education.school}
                       </span>
                       <span className="text-faint font-mono text-xs tabular-nums print:text-[9pt]">
-                        {education.start} - {education.end}
+                        {education.start} – {education.end}
                       </span>
                     </div>
                   </article>

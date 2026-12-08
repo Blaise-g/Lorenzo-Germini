@@ -165,6 +165,52 @@ test.describe("print CV baseline", () => {
     );
   });
 
+  /* The shipped PDF is rendered on Linux, where hinted glyph advances left word
+     gaps too narrow for a parser to read as spaces. The Mac renderer this
+     suite runs on never showed it, so the guard is the property that fixed it. */
+  test("print renders text with unhinted glyph positions", async ({ page }) => {
+    await openPrintCv(page, "light", "/cv");
+
+    const textRendering = await page.evaluate(
+      () => getComputedStyle(document.documentElement).textRendering,
+    );
+
+    expect(textRendering).toBe("geometricprecision");
+  });
+
+  /* A parser or a model reads the PDF's text stream, not its geometry, and
+     Chromium writes that stream in paint order. Positioned boxes paint late:
+     with `relative` bullets and `.touch-target` company links the stream once
+     listed every role title first and the employers and bullets after them. */
+  test("CV PDF text stream keeps each role's title, company and bullets together", async ({
+    page,
+  }) => {
+    await openPrintCv(page, "light", "/cv");
+
+    const pdf = await page.pdf({ format: "A4", printBackground: true });
+    const stream = (await readPdfGeometry(pdf))
+      .map((pdfPage) => pdfPage.normalizedText)
+      .join("");
+
+    let cursor = 0;
+    for (const work of RESUME_DATA.work) {
+      const bullets =
+        typeof work.description === "string"
+          ? [work.description]
+          : (work.description ?? []);
+
+      for (const fragment of [work.title, work.company, ...bullets]) {
+        const position = stream.indexOf(normalizePdfText(fragment), cursor);
+
+        expect(
+          position,
+          `"${fragment.slice(0, 40)}" should follow the previous fragment of ${work.company} in the text stream`,
+        ).toBeGreaterThanOrEqual(cursor);
+        cursor = position;
+      }
+    }
+  });
+
   for (const route of printRoutes) {
     for (const theme of themes) {
       test(`${route.label} in ${theme} mode keeps printable content readable and unsplit`, async ({

@@ -37,44 +37,44 @@ Contact: lorenzo.germini@icloud.com
 
 ## Work Experience
 
-### AI Product Engineer at Complaion (May 2025 - Present)
+### AI Product Engineer at Complaion (May 2025 – Present)
 Location: Cuneo, Italy
 - Complaion helps European SMEs implement, maintain, and get real value from ISO certifications.
 - Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.
 - Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.
 
-### Founding AI Engineer at Stealth GenAI Startup (Nov 2024 - Apr 2025)
+### Founding AI Engineer at Stealth GenAI Startup (Nov 2024 – Apr 2025)
 Location: Cuneo, Italy
 - Built the backend and GenAI API layer from zero on AWS (DynamoDB, Amplify, Lambda) for an EdTech product.
 - Built a RAG stack on pgai with custom parsing pipelines for machine-readable and handwritten content, and used tracing and evaluation workflows to tune prompts and retrieval quality.
 - Led MVP engineering, managing two other developers.
 
-### AI Engineer at GSK (Sep 2023 - Oct 2024)
+### AI Engineer at GSK (Sep 2023 – Oct 2024)
 Location: Saint-Amand-les-Eaux, France
 - Found inefficiencies across pharmaceutical utilities with Python and multi-source sensor data, and designed water rejection strategies projected to save 10,000 m³ a year.
 - Built anomaly detection and time-series forecasting for manufacturing operations, and semantic NLP for fault detection and maintenance decisions.
 - Built natural-language interfaces and generative AI use cases that made plant data usable on the floor.
 
-### Teacher and Digital Freelancer (Nov 2022 - Aug 2023)
+### Teacher and Digital Freelancer (Nov 2022 – Aug 2023)
 Location: Cuneo, Italy
 - Taught math and physics at my old high school.
 - Built an interior-design MVP with Stable Diffusion and Dreambooth fine-tuning on a hand-curated dataset of room designs I preprocessed myself. Killed it on the evidence after customer discovery.
 
-### Engineering Intern at Burgeon Labs (Feb 2022 - Oct 2022)
+### Engineering Intern at Burgeon Labs (Feb 2022 – Oct 2022)
 Location: Geneva, Switzerland
 - Fine-tuned language models for abstractive summarization of biomedical literature, deployed as an end-to-end pipeline for the company's first digital health product.
 
-### Summer Intern, Think Tank in Innovation & Sustainability, at Roche (Jul 2021 - Oct 2021)
+### Summer Intern, Think Tank in Innovation & Sustainability, at Roche (Jul 2021 – Oct 2021)
 Location: Basel, Switzerland
 - Took a personalized-medicine filling prototype through hardware-software integration testing, and built a gradient-boosted tree ML model that tunes fill parameters 20% faster than manual tuning.
 
 ## Education
 
 ### MSc in Life Sciences Engineering (specialization in Neuroscience & Neuroengineering)
-Swiss Federal Institute of Technology Lausanne (EPFL), 2020-2022
+Swiss Federal Institute of Technology Lausanne (EPFL), 2020–2022
 
 ### Bachelor's Degree in Electrical Engineering
-Polytechnic of Turin, 2017-2020
+Polytechnic of Turin, 2017–2020
 
 ## Projects
 

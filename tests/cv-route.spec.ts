@@ -415,14 +415,12 @@ test.describe("the CV contact row", () => {
     await expect(page.getByText(hint)).toHaveCount(0);
   });
 
-  test("the header's 2px rule is print-only, now the row below it is", async ({
+  test("the masthead carries no rule of its own on screen or on paper", async ({
     page,
   }) => {
-    /* The rule closed the header against the body, and with the address row in
-       it that is what it read as. Print-only once the row left: on screen it sat
-       directly beneath the button group as a stray divider, and the section nav
-       under it carries its own rule. Asserted as computed width on both media,
-       because `border-b-ink` stays either way — only the width moves. */
+    /* On screen the section nav under the header draws the divider. On paper
+       the Profile heading's hairline sits just below, and a 2px rule above it
+       read as a second divider for the same boundary. */
     const header = page.locator("header.cv-header");
     const borderWidth = () =>
       header.evaluate((el) => getComputedStyle(el).borderBottomWidth);
@@ -431,7 +429,7 @@ test.describe("the CV contact row", () => {
     expect(await borderWidth()).toBe("0px");
 
     await page.emulateMedia({ media: "print" });
-    expect(await borderWidth()).toBe("2px");
+    expect(await borderWidth()).toBe("0px");
   });
 });
 
