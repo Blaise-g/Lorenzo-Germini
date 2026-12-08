@@ -69,7 +69,7 @@ const contactSection = () => {
 
 const roleBlock = (role: (typeof RESUME_DATA.work)[number]) =>
   lines([
-    `### ${role.title} at ${role.company} (${role.start} - ${role.end})`,
+    `### ${role.title} at ${role.company} (${role.start} – ${role.end})`,
     role.badges.length > 0 ? `Location: ${role.badges.join(", ")}` : "",
     role.link ? `Link: ${role.link}` : "",
     ...[role.description].flat().map((bullet) => `- ${bullet}`),
@@ -101,7 +101,7 @@ export function renderCvMarkdown(): string {
     ...RESUME_DATA.education.map((entry) =>
       lines([
         `### ${entry.degree}`,
-        `${entry.school}, ${entry.start}-${entry.end}`,
+        `${entry.school}, ${entry.start}–${entry.end}`,
         entry.grade ? `Grade: ${entry.grade}` : "",
       ]),
     ),

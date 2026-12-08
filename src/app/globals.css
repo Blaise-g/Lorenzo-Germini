@@ -336,6 +336,15 @@ html {
     -webkit-print-color-adjust: exact;
   }
 
+  /* Unhinted glyph positions on paper. Vercel renders the CV PDF in headless
+     Chromium on Linux, where hinted advances shrink the gap a space leaves
+     between words below what a PDF parser reads as a word break: the shipped
+     PDF read "anAIproductengineer". Measured in the Playwright Linux image;
+     the Mac renderer never showed it, so only that image can re-check it. */
+  html {
+    text-rendering: geometricPrecision;
+  }
+
   /* Both selectors, because the dark rule is a filter rather than a token: the
      print token block below reassigns colours for `.dark` but cannot reach a
      `filter`, so printing from dark mode would otherwise put the knocked-back

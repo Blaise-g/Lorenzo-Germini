@@ -42,17 +42,17 @@ LLM agents, RAG, Evals & tracing, Full-stack development, Python, Coding agents 
 
 ## Experience
 
-- AI Product Engineer at Complaion (May 2025 - Present): Complaion helps European SMEs implement, maintain, and get real value from ISO certifications. Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production. Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.
-- Founding AI Engineer at Stealth GenAI Startup (Nov 2024 - Apr 2025)
-- AI Engineer at GSK (Sep 2023 - Oct 2024)
-- Teacher and Digital Freelancer (Nov 2022 - Aug 2023)
-- Engineering Intern at Burgeon Labs (Feb 2022 - Oct 2022)
-- Summer Intern, Think Tank in Innovation & Sustainability, at Roche (Jul 2021 - Oct 2021)
+- AI Product Engineer at Complaion (May 2025 – Present): Complaion helps European SMEs implement, maintain, and get real value from ISO certifications. Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production. Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.
+- Founding AI Engineer at Stealth GenAI Startup (Nov 2024 – Apr 2025)
+- AI Engineer at GSK (Sep 2023 – Oct 2024)
+- Teacher and Digital Freelancer (Nov 2022 – Aug 2023)
+- Engineering Intern at Burgeon Labs (Feb 2022 – Oct 2022)
+- Summer Intern, Think Tank in Innovation & Sustainability, at Roche (Jul 2021 – Oct 2021)
 
 ## Education
 
-- MSc in Life Sciences Engineering (Neuroscience & Neuroengineering), Swiss Federal Institute of Technology Lausanne (EPFL) (2020-2022)
-- Bachelor's Degree in Electrical Engineering, Polytechnic of Turin (2017-2020)
+- MSc in Life Sciences Engineering (Neuroscience & Neuroengineering), Swiss Federal Institute of Technology Lausanne (EPFL) (2020–2022)
+- Bachelor's Degree in Electrical Engineering, Polytechnic of Turin (2017–2020)
 
 ## Projects
 
