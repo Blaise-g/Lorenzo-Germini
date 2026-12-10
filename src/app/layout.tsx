@@ -54,10 +54,14 @@ export const metadata: Metadata = {
   /* Search strings, not identity surfaces — `GLOSSARY.md` enumerates those and
      this is not one of them. "AI Engineer" stays as a recruiter search alias
      alongside the positioning label rather than instead of it (GH-52, deferred
-     item 2). */
+     item 2). The three after it are roles he is looking for, named in the
+     homepage's `openTo` line, not titles he has held. */
   keywords: [
     RESUME_DATA.roleLabel,
     "AI Engineer",
+    "Product Engineer",
+    "Forward Deployed Engineer",
+    "AI Product Manager",
     "Generative AI",
     "Agents",
     "Agentic AI",

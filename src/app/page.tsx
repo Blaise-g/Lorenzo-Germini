@@ -113,9 +113,16 @@ export default function Page() {
             <em className="text-accent italic">{hero.headline.emphasis}</em>
             {hero.headline.trail}
           </h1>
-          <p className="text-body animate-fade-in-up mt-6 text-base leading-relaxed text-pretty [animation-delay:50ms] print:mt-2 print:text-[12px]">
-            {hero.subhead}
-          </p>
+          {/* One entrance beat for both paragraphs, so the hero keeps its
+              three-step stagger. */}
+          <div className="animate-fade-in-up mt-6 [animation-delay:50ms] print:mt-2">
+            <p className="text-body text-base leading-relaxed text-pretty print:text-[12px]">
+              {hero.subhead}
+            </p>
+            <p className="text-body mt-4 text-base leading-relaxed text-pretty print:mt-1 print:text-[12px]">
+              {hero.openTo}
+            </p>
+          </div>
           <a
             href={`#${HUB_SECTIONS.writing.id}`}
             /* No `inline-block` beside `touch-target`: after the `@layer`

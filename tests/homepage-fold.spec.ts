@@ -91,4 +91,33 @@ for (const { height, label, width } of foldWidths) {
       `the ${label} fold should name at least one concrete system`,
     ).not.toHaveLength(0);
   });
+
+  /* A recruiter skimming the first screen should learn what he is looking for
+     without scrolling, and the roles sit at the end of the line, so the whole
+     paragraph has to fit rather than its first line. Measured 806px of 812 at
+     375 when this landed: anything added above it on a phone pushes it out. */
+  test(`the ${label} fold says what he is open to`, async ({ page }) => {
+    await page.setViewportSize({ height, width });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    /* The hero rises into place, so measure where it settles. */
+    await page.evaluate(() =>
+      Promise.all(
+        document.getAnimations().map((animation) => animation.finished),
+      ),
+    );
+
+    const openTo = page
+      .locator("main p")
+      .filter({ hasText: RESUME_DATA.homepage.hero.openTo });
+    const box = await openTo.boundingBox();
+
+    expect(box, "the open-to line should render on the homepage").not.toBe(
+      null,
+    );
+    expect(
+      box!.y + box!.height,
+      `the ${label} open-to line should end above the fold`,
+    ).toBeLessThanOrEqual(height);
+  });
 }

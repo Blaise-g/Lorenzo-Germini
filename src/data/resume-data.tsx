@@ -12,14 +12,14 @@ export const RESUME_DATA: ResumeData = {
     url: "https://lorenzogermini.substack.com",
   },
   about:
-    "AI Product Engineer shipping AI products end-to-end across compliance, health, and education",
+    "AI product engineer: from business problem to LLM agents in production, shipped full stack and measured with evals",
   summary:
-    "I'm an AI product engineer: I ship AI products end-to-end, from the models and infrastructure to the interface people actually touch, and stay on the hook for whether the thing helps anyone. Full stack in the literal sense: backend, frontend, and the product calls in between.\n\nThese days that's the AI engine behind Complaion, a compliance platform for European SMEs getting and keeping ISO certifications. The interesting problem is making the agents in the background reliable enough to trust with real compliance work, and knowing when they're not. Before that: AI for pharma manufacturing at GSK, AI R&D in digital health, and a GenAI EdTech startup I built as founding engineer. The through-line hasn't changed. Technical depth only matters when it meets a real user problem.\n\nOutside work: sports, side projects, and rabbit holes on tech entrepreneurship and biohacking.",
+    "I'm an AI product engineer, working where AI engineering meets product. I sit with business stakeholders to define the problem and decide what to build, take it from first prototype to production across AI, backend, and frontend, and keep measuring whether it holds up once people rely on it.\n\nMost recently I've built the agentic AI core of Complaion, a compliance platform for European SMEs getting and keeping ISO certifications: agents and automation workflows that combine business context with expert feedback, and the evaluations that show when they can be trusted with real compliance work and when they can't. Before that: AI for pharma manufacturing at GSK, biomedical-literature summarisation for a digital health product at Burgeon Labs, and a GenAI EdTech startup where I was the founding AI engineer and led MVP engineering. Technical depth only matters when it meets a real user problem.\n\nOutside work: sports, side projects, and rabbit holes on tech entrepreneurship and biohacking.",
   agentGuidance:
-    "Good fit for: putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet; taking a GenAI product from prototype to production as the engineer who owns the backend, the interface, and the product calls in between.\n\nLess good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.",
+    "Looking for: fully remote roles from Italy (CET) between AI engineering and product, as AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist at an AI startup.\n\nGood fit for: sitting with business stakeholders to find where AI actually helps, prototyping from zero to one, and taking what works to production as the engineer who owns the backend, the interface, and the product calls in between; putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet.\n\nLess good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.",
   metaTitle: "Lorenzo Germini | AI Product Engineer",
   metaDescription:
-    "AI product engineer. I build the AI engine behind Complaion, a compliance platform for European SMEs, and write about building with AI at germinai.",
+    "AI product engineer: LLM agents in production with evals, shipped full stack from business problem to release. Open to fully remote roles from Italy.",
   writingPage: {
     standfirst:
       "Field notes, mostly from building with AI and the people building on it. No definitive guides. The advice changes every two days anyway. Published on germinai.",
@@ -30,12 +30,14 @@ export const RESUME_DATA: ResumeData = {
   homepage: {
     hero: {
       headline: {
-        lead: "I build AI products end-to-end and write about ",
-        emphasis: "what actually works",
+        lead: "I turn business problems into AI products that ",
+        emphasis: "work in production",
         trail: ".",
       },
       subhead:
-        "Right now that's the AI engine behind Complaion, a compliance platform for ISO certifications: LLM agents doing real compliance work in the background, and the evals that show when they can't be trusted. Before that: pharma manufacturing, digital health, and a GenAI startup.",
+        "Right now that's the AI engine behind Complaion, a compliance platform for ISO certifications: LLM agents doing real compliance work in the background, and the evals that show when they can't be trusted.",
+      openTo:
+        "Open to fully remote roles from Italy (CET): AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist role at an AI startup.",
       cta: "Start with the writing ↓",
     },
     writing: {
@@ -55,7 +57,7 @@ export const RESUME_DATA: ResumeData = {
     earlierRoles: [
       "A Stable Diffusion interior-design MVP, killed on the evidence",
       "Biomedical-literature summarisation at Burgeon Labs",
-      "Fill-parameter ML at Roche",
+      "Fill-parameter ML at Roche, 20% faster than manual tuning",
       "EPFL MSc, Life Sciences Engineering",
     ],
     systems:
@@ -91,7 +93,7 @@ export const RESUME_DATA: ResumeData = {
     {
       school: "Swiss Federal Institute of Technology Lausanne (EPFL)",
       degree:
-        "MSc in Life Sciences Engineering (specialization in Neuroscience & Neuroengineering)",
+        "MSc in Life Sciences Engineering (specialization in Neuroscience & Neuroengineering; coursework in machine learning and deep learning)",
       start: "2020",
       end: "2022",
     },
@@ -112,11 +114,11 @@ export const RESUME_DATA: ResumeData = {
       end: "Present",
       description: [
         "Complaion helps European SMEs implement, maintain, and get real value from ISO certifications.",
-        "Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.",
         "Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.",
+        "Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.",
       ],
       homepageProof:
-        "Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production. Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.",
+        "Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend. Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.",
     },
     {
       company: "Stealth GenAI Startup",
@@ -131,7 +133,7 @@ export const RESUME_DATA: ResumeData = {
         "Led MVP engineering, managing two other developers.",
       ],
       homepageProof:
-        "Backend and GenAI API layer from zero on AWS. A RAG stack with custom parsing for handwritten input, plus the tracing and evals to tune retrieval.",
+        "Led MVP engineering with two other developers. Backend and GenAI API layer from zero on AWS, a RAG stack with custom parsing for handwritten input, plus the tracing and evals to tune retrieval.",
     },
     {
       company: "GSK",
@@ -146,7 +148,7 @@ export const RESUME_DATA: ResumeData = {
         "Built natural-language interfaces and generative AI use cases that made plant data usable on the floor.",
       ],
       homepageProof:
-        "Time-series forecasting and anomaly detection on plant sensor data, semantic NLP for fault detection, and a water-rejection strategy projected at 10,000 m³/year.",
+        "Time-series forecasting and anomaly detection on plant sensor data, semantic NLP for fault detection, natural-language interfaces that made plant data usable on the floor, and a water-rejection strategy projected at 10,000 m³/year.",
     },
     {
       company: "Self Employed",
@@ -209,24 +211,6 @@ export const RESUME_DATA: ResumeData = {
       link: {
         label: "Quadrell",
         href: "https://quadrell.dev/",
-      },
-    },
-    {
-      title: "L'Oracolo della Ghigliottina",
-      techStack: [
-        "Side Project",
-        "Archived",
-        "Generative AI",
-        "Next.js",
-        "Vercel AI SDK",
-        "Telegram Bot",
-        "WhatsApp Bot",
-      ],
-      description:
-        "An archived AI game companion for La Ghigliottina, the final round of the Rai 1 quiz show L'Eredità. It found the word connecting five clues, submitted as text or as a photo of the TV, and handled rate limits. The service is closed. Past results are still available to browse.",
-      link: {
-        label: "L'Oracolo della Ghigliottina",
-        href: "https://ghigliottina.vercel.app/",
       },
     },
     {

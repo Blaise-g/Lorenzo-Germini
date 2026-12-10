@@ -62,7 +62,7 @@ test.describe("canonical host lockstep", () => {
   /* The manifests are hand-written prose, so their site links are a second copy
      of `personalWebsiteUrl` that nothing regenerates. Only hosts that serve
      this site are in scope — Substack, LinkedIn and a project's own
-     `ghigliottina.vercel.app` are elsewhere by design and stay out of it. */
+     host are elsewhere by design and stay out of it. */
   const siteHosts = [
     new URL(CANONICAL_ORIGIN).host,
     retiredHost,
