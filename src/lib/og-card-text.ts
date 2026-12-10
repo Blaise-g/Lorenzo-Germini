@@ -42,6 +42,15 @@ export const OG_WRITING_TEXT = {
   standfirst: RESUME_DATA.writingPage.standfirst,
 } as const;
 
+export const OG_CONTACT_TEXT = {
+  eyebrow: "Contact",
+  meta: `${RESUME_DATA.contact.email} · ${displayUrl(
+    new URL("/contact", RESUME_DATA.personalWebsiteUrl).href,
+  )}`,
+  name: RESUME_DATA.name,
+  standfirst: RESUME_DATA.contactPage.standfirst,
+} as const;
+
 /**
  * The eyebrows as the shaper sees them. The cards set `textTransform:
  * "uppercase"` on them, which Satori applies before shaping, so the lowercase
@@ -50,6 +59,7 @@ export const OG_WRITING_TEXT = {
  */
 const cvEyebrowDrawn = OG_CV_TEXT.eyebrow.toUpperCase();
 const writingEyebrowDrawn = OG_WRITING_TEXT.eyebrow.toUpperCase();
+const contactEyebrowDrawn = OG_CONTACT_TEXT.eyebrow.toUpperCase();
 
 /**
  * Every string the cards put in front of the shaper, in the form it is drawn.
@@ -60,6 +70,7 @@ export const OG_DRAWN_COPY: readonly string[] = [
   ...Object.values(OG_HOME_TEXT),
   ...Object.values({ ...OG_CV_TEXT, eyebrow: cvEyebrowDrawn }),
   ...Object.values({ ...OG_WRITING_TEXT, eyebrow: writingEyebrowDrawn }),
+  ...Object.values({ ...OG_CONTACT_TEXT, eyebrow: contactEyebrowDrawn }),
 ];
 
 /**
@@ -68,7 +79,12 @@ export const OG_DRAWN_COPY: readonly string[] = [
  * face that ships its full glyph set.
  */
 const OG_FACE_TEXT: Record<OgFace, readonly string[]> = {
-  display: [OG_HOME_TEXT.name, OG_CV_TEXT.name, OG_WRITING_TEXT.name],
+  display: [
+    OG_HOME_TEXT.name,
+    OG_CV_TEXT.name,
+    OG_WRITING_TEXT.name,
+    OG_CONTACT_TEXT.name,
+  ],
   displayItalic: [OG_HOME_TEXT.role],
   mono: [
     OG_HOME_TEXT.location,
@@ -77,8 +93,15 @@ const OG_FACE_TEXT: Record<OgFace, readonly string[]> = {
     OG_CV_TEXT.meta,
     writingEyebrowDrawn,
     OG_WRITING_TEXT.meta,
+    contactEyebrowDrawn,
+    OG_CONTACT_TEXT.meta,
   ],
-  text: [OG_HOME_TEXT.claim, OG_CV_TEXT.about, OG_WRITING_TEXT.standfirst],
+  text: [
+    OG_HOME_TEXT.claim,
+    OG_CV_TEXT.about,
+    OG_WRITING_TEXT.standfirst,
+    OG_CONTACT_TEXT.standfirst,
+  ],
 };
 
 /** One face's character set, assembled once so the subsetter and the suite

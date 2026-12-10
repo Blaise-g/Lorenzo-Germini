@@ -276,6 +276,7 @@ test.describe("OpenGraph card typefaces", () => {
       "src/app/opengraph-image.tsx",
       "src/app/cv/opengraph-image.tsx",
       "src/app/writing/opengraph-image.tsx",
+      "src/app/contact/opengraph-image.tsx",
       /* Not a route, but where the segment cards' drawn text nodes now live —
          a label typed in here would miss the subsetter exactly as one typed
          into a card would. */
@@ -300,7 +301,7 @@ test.describe("per-route unfurl metadata", () => {
   test("the sitemap is the route set under test", () => {
     /* A guard on the derivation above: an empty or one-entry sitemap would make
        every assertion below vacuous. */
-    expect(indexableRoutes).toEqual(["/", "/cv", "/writing"]);
+    expect(indexableRoutes).toEqual(["/", "/cv", "/writing", "/contact"]);
   });
 
   for (const route of indexableRoutes) {

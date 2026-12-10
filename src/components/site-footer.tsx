@@ -55,6 +55,11 @@ export function SiteFooter({ measure }: { measure: string }) {
                   </a>
                 </li>
               ) : null}
+              <li>
+                <a className={footerLinkClass} href="/contact">
+                  Contact
+                </a>
+              </li>
               {RESUME_DATA.contact.tel ? (
                 <li>
                   <a

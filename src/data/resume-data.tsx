@@ -27,6 +27,44 @@ export const RESUME_DATA: ResumeData = {
     leadCta: "Read the field note →",
     archiveLabel: "Read all posts on Substack →",
   },
+  contactPage: {
+    standfirst:
+      "Roles, projects, or a reply to something I wrote. Email me directly or use the form; both land in the same inbox, and I answer from that address.",
+    metaDescription:
+      "Get in touch with Lorenzo Germini, AI product engineer: email him directly or send a message through the form.",
+    addressLabel: "Email",
+    formHeading: "Or send a message",
+    noScriptNotes: {
+      sent: "Message sent. Thanks, it’s in my inbox, and I’ll reply to the address you gave.",
+      invalid:
+        "The message didn’t go through: a field was empty or too long. Fill it in and send again.",
+    },
+    labels: { name: "Name", email: "Email", message: "Message" },
+    emailPlaceholder: "you@company.com",
+    messageHint: "Plain text, up to 5,000 characters.",
+    submit: "Send message",
+    submitting: "Sending…",
+    sent: {
+      heading: "Message sent",
+      body: "Thanks. It’s in my inbox, and I’ll reply to the address you gave.",
+      again: "Write another message",
+    },
+    errors: {
+      nameEmpty: "Enter your name.",
+      nameTooLong: "Keep the name under 100 characters.",
+      emailEmpty: "Enter an email address so I can reply.",
+      emailInvalid: "That doesn’t look like an email address.",
+      messageEmpty: "Write a message before sending.",
+      messageTooLong: "Keep the message under 5,000 characters.",
+    },
+    failures: {
+      unavailable: "The form isn’t connected right now. Write to",
+      failed: "The message didn’t go through. Try again, or write to",
+      rateLimited:
+        "Too many messages from this connection. Wait a few minutes, or write to",
+      invalid: "Some fields need another look. If it keeps failing, write to",
+    },
+  },
   homepage: {
     hero: {
       headline: {
@@ -69,7 +107,7 @@ export const RESUME_DATA: ResumeData = {
   avatarUrl: "/lorenzo-germini-portrait.jpg",
   personalWebsiteUrl: CANONICAL_ORIGIN,
   contact: {
-    email: "lorenzo.germini@icloud.com",
+    email: "hello@lorenzogermini.com",
     xHandle: "@spleenboi_",
     social: [
       {

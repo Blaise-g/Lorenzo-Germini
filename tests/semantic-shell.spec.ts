@@ -38,7 +38,12 @@ test.describe("route-shared semantic shell", () => {
     await expect(footer).toHaveCount(1);
     await expect(footer.getByRole("link", { name: "Email" })).toHaveAttribute(
       "href",
-      "mailto:lorenzo.germini@icloud.com",
+      "mailto:hello@lorenzogermini.com",
+    );
+    /* The address and the form are both published: the footer offers each. */
+    await expect(footer.getByRole("link", { name: "Contact" })).toHaveAttribute(
+      "href",
+      "/contact",
     );
     /* No Phone link: the number came out of every surface in #85, and the render
        site is conditional on `contact.tel` so an absent one drops the link

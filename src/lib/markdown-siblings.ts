@@ -60,6 +60,7 @@ const contactSection = () => {
     "## Contact",
     lines([
       `- Email: ${contact.email}`,
+      `- Contact form: ${new URL("/contact", personalWebsiteUrl).href}`,
       contact.tel ? `- Phone: ${contact.tel}` : "",
       `- Website: ${personalWebsiteUrl}`,
       ...contact.social.map(({ name, url }) => `- ${name}: ${url}`),

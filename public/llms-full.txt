@@ -18,11 +18,12 @@ Good fit for: sitting with business stakeholders to find where AI actually helps
 
 Less good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.
 
-Contact: lorenzo.germini@icloud.com
+Contact: hello@lorenzogermini.com
 
 ## Contact
 
-- Email: lorenzo.germini@icloud.com
+- Email: hello@lorenzogermini.com
+- Contact form: https://lorenzogermini.com/contact
 - Website: https://lorenzogermini.com
 - GitHub: https://github.com/Blaise-g
 - LinkedIn: https://www.linkedin.com/in/lorenzogermini/

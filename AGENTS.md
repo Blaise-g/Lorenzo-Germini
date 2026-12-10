@@ -90,6 +90,20 @@ through the real parser and the real cache, so they prove the shipped path. Inva
 unset in production it refuses everything, and outside production it falls back to a
 published dev value so the suite can run against a server it did not start.
 
+**Contact mail goes through Resend, and the specs never reach it.** `/contact` posts to
+`POST /api/contact`, which sends one plain-text notification to `hello@lorenzogermini.com`
+with Reply-To set to the visitor. Resend's `email.received` webhook hits
+`POST /api/webhooks/resend`, which forwards a copy to `CONTACT_FORWARD_TO`. It does not use
+`resend.emails.receiving.forward()`, which cannot set Reply-To; it fetches, parses and
+re-sends. Loops are cut by the dedicated `forward@` sender and the
+`X-Lorenzogermini-Forwarded` header. The variables are in `.env.example`. The routes are
+thin: the logic is in `src/lib/contact/`, with environment, Resend client and limiters
+injected, and `contact-pipeline.spec.ts` drives it in Node with a fake mailer. Over HTTP,
+specs send only requests that cannot reach a send (invalid, unsigned), because a dev server
+started with a real key would otherwise mail. Each form send costs three of the free
+plan's 100 daily emails: the notification, its receipt, and the copy. The rate limits are
+in-memory and per instance, so they only slow abuse down.
+
 ## Workflows
 
 - Issues and PRDs: GitHub issues in `Blaise-g/Lorenzo-Germini` via `gh` — see `docs/agents/issue-tracker.md`
