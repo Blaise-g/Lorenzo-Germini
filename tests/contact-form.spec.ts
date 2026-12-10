@@ -9,6 +9,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
 import { RESUME_DATA } from "@/data/resume-data";
+import { HONEYPOT_FIELD } from "@/lib/contact/submission";
 
 const copy = RESUME_DATA.contactPage;
 const address = RESUME_DATA.contact.email;
@@ -94,7 +95,7 @@ test.describe("contact page", () => {
     page,
   }) => {
     await page.goto("/contact");
-    const trap = page.locator('input[name="website"]');
+    const trap = page.locator(`input[name="${HONEYPOT_FIELD}"]`);
 
     await expect(trap).toHaveCount(1);
     await expect(trap).toHaveAttribute("tabindex", "-1");
@@ -182,7 +183,7 @@ test.describe("contact page", () => {
         name: "Ada Lovelace",
         email: "ada@example.org",
         message: "I'd like to talk about a role.",
-        website: "",
+        [HONEYPOT_FIELD]: "",
       },
     ]);
 

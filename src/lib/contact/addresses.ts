@@ -19,7 +19,9 @@ export const CONTACT_INBOX = `hello@${CONTACT_DOMAIN}`;
  *  sender below, so the inbound webhook can tell a form notification (forward
  *  it once) from a forwarded copy (never forward it again) by address alone. */
 export const FORM_SENDER_ADDRESS = `form@${CONTACT_DOMAIN}`;
-export const FORM_SENDER = `${CONTACT_DOMAIN} contact form <${FORM_SENDER_ADDRESS}>`;
+/* Quoted: a dot in an unquoted display name is obsolete RFC 5322 syntax, which a
+   strict parser may refuse. */
+export const FORM_SENDER = `"${CONTACT_DOMAIN} contact form" <${FORM_SENDER_ADDRESS}>`;
 
 /** Sender of the private copy. Inbound mail from this address is a copy coming
  *  back and is never forwarded. */

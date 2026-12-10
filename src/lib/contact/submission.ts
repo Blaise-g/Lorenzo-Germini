@@ -16,8 +16,10 @@ export const CONTACT_LIMITS = {
 
 /** The honeypot's field name. Visually hidden and out of the tab order and the
  *  accessibility tree, so a person never fills it; a bot that fills every input
- *  does. Named like a field a form would plausibly have. */
-export const HONEYPOT_FIELD = "website";
+ *  does. Not `website`, `url` or `company`: browser autofill and password
+ *  managers map those, and an autofilled trap would show a real visitor
+ *  "Message sent" while dropping the message. No autofill heuristic maps this. */
+export const HONEYPOT_FIELD = "extra_note";
 
 export type ContactField = "name" | "email" | "message";
 export type ContactFields = Record<ContactField, string>;

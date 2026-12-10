@@ -28,6 +28,7 @@ import type {
   ReceivedEmail,
 } from "@/lib/contact/mailer";
 import { createRateLimiter } from "@/lib/contact/rate-limit";
+import { HONEYPOT_FIELD } from "@/lib/contact/submission";
 
 /* A private-looking address that is obviously not one: the real one lives only
    in the deployment's environment. */
@@ -117,7 +118,7 @@ const VALID = {
   name: "Ada Lovelace",
   email: VISITOR,
   message: "I'd like to talk about a role.",
-  website: "",
+  [HONEYPOT_FIELD]: "",
 };
 
 test.describe("contact form handler", () => {
@@ -144,7 +145,7 @@ test.describe("contact form handler", () => {
     const { deps, mailer } = formDeps();
 
     const response = await handleContactRequest(
-      jsonPost({ ...VALID, website: "https://spam.example" }),
+      jsonPost({ ...VALID, [HONEYPOT_FIELD]: "https://spam.example" }),
       deps,
     );
 
@@ -160,7 +161,7 @@ test.describe("contact form handler", () => {
     const { deps, mailer } = formDeps({ env: {} });
 
     const response = await handleContactRequest(
-      jsonPost({ ...VALID, website: "x" }),
+      jsonPost({ ...VALID, [HONEYPOT_FIELD]: "x" }),
       deps,
     );
 
