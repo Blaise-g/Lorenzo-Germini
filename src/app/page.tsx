@@ -108,14 +108,21 @@ export default function Page() {
           data-reading-measure="true"
           className={cn(sectionBaseClassName, "gap-y-0")}
         >
-          <h1 className="animate-fade-in-up font-display text-[clamp(2rem,5.2vw,3.25rem)] leading-[1.08] font-medium tracking-tight text-pretty">
+          <h1 className="animate-fade-in-up font-display text-[clamp(2rem,5.2vw,3.25rem)] leading-[1.08] font-medium tracking-tight text-balance">
             {hero.headline.lead}
             <em className="text-accent italic">{hero.headline.emphasis}</em>
             {hero.headline.trail}
           </h1>
-          <p className="text-body animate-fade-in-up mt-6 text-base leading-relaxed text-pretty [animation-delay:50ms] print:mt-2 print:text-[12px]">
-            {hero.subhead}
-          </p>
+          {/* One entrance beat for both paragraphs, so the hero keeps its
+              three-step stagger. */}
+          <div className="animate-fade-in-up mt-6 [animation-delay:50ms] print:mt-2">
+            <p className="text-body text-base leading-relaxed text-pretty print:text-[12px]">
+              {hero.subhead}
+            </p>
+            <p className="text-body mt-4 text-base leading-relaxed text-pretty print:mt-1 print:text-[12px]">
+              {hero.openTo}
+            </p>
+          </div>
           <a
             href={`#${HUB_SECTIONS.writing.id}`}
             /* No `inline-block` beside `touch-target`: after the `@layer`
@@ -285,8 +292,10 @@ export default function Page() {
           <div
             data-testid="projects-grid"
             className={cn(
-              "grid grid-cols-1 gap-3 print:mx-0 print:grid-cols-2 print:gap-2",
-              projectsFitTheMeasure ? undefined : "lg:grid-cols-2",
+              "grid grid-cols-1 gap-3 print:mx-0 print:gap-2",
+              projectsFitTheMeasure
+                ? undefined
+                : "lg:grid-cols-2 print:grid-cols-2",
             )}
           >
             {homepageProjects.map((project) => (

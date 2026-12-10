@@ -68,6 +68,10 @@ export type ResumeData = {
       headline: { lead: string; emphasis: string; trail: string };
       /** Carries the fold contract: >=3 technical terms and >=1 named system. */
       subhead: string;
+      /** What he is looking for and on what terms, under the subhead so a
+       *  recruiter reads it before scrolling. Shares the subhead's entrance
+       *  beat: the hero keeps its three-step stagger. */
+      openTo: string;
       cta: string;
     };
     writing: {

@@ -164,6 +164,7 @@ export function renderIndexMarkdown(): string {
     "## What I do",
     `${headline.lead}${headline.emphasis}${headline.trail}`,
     hero.subhead,
+    hero.openTo,
     "## Writing",
     writing.standingLine,
     lines([
