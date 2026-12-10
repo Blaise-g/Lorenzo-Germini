@@ -24,7 +24,7 @@ Outside work: sports, side projects, and rabbit holes on tech entrepreneurship a
 
 ## When to use this
 
-Looking for: fully remote roles from Italy (CET) between AI engineering and product, as AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist at an AI startup.
+Looking for: fully remote roles from Italy (CET) between AI engineering and product, as AI product engineer, forward deployed engineer, or a generalist at an AI startup.
 
 Good fit for: sitting with business stakeholders to find where AI actually helps, prototyping from zero to one, and taking what works to production as the engineer who owns the backend, the interface, and the product calls in between; putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet.
 
