@@ -38,7 +38,7 @@ export const RESUME_DATA: ResumeData = {
         "Right now that's the AI engine behind Complaion, a compliance platform for ISO certifications: LLM agents doing real compliance work in the background, and the evals that show when they can't be trusted.",
       openTo:
         "Open to fully remote roles from Italy: AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist at an AI startup.",
-      cta: "Start with the writing ↓",
+      cta: "Read the field notes ↓",
     },
     writing: {
       standingLine:
