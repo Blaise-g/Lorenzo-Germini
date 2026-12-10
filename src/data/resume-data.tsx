@@ -37,7 +37,7 @@ export const RESUME_DATA: ResumeData = {
       subhead:
         "Right now that's the AI engine behind Complaion, a compliance platform for ISO certifications: LLM agents doing real compliance work in the background, and the evals that show when they can't be trusted.",
       openTo:
-        "Open to fully remote roles from Italy (CET): AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist role at an AI startup.",
+        "Open to fully remote roles from Italy: AI product engineer, product engineer, forward deployed engineer, AI product manager, or a generalist at an AI startup.",
       cta: "Start with the writing ↓",
     },
     writing: {
@@ -93,7 +93,7 @@ export const RESUME_DATA: ResumeData = {
     {
       school: "Swiss Federal Institute of Technology Lausanne (EPFL)",
       degree:
-        "MSc in Life Sciences Engineering (specialization in Neuroscience & Neuroengineering; coursework in machine learning and deep learning)",
+        "MSc in Life Sciences Engineering (Neuroscience & Neuroengineering; ML and deep learning coursework)",
       start: "2020",
       end: "2022",
     },

@@ -72,7 +72,7 @@ Location: Basel, Switzerland
 
 ## Education
 
-### MSc in Life Sciences Engineering (specialization in Neuroscience & Neuroengineering; coursework in machine learning and deep learning)
+### MSc in Life Sciences Engineering (Neuroscience & Neuroengineering; ML and deep learning coursework)
 Swiss Federal Institute of Technology Lausanne (EPFL), 2020–2022
 
 ### Bachelor's Degree in Electrical Engineering

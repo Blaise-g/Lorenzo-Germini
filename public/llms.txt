@@ -53,7 +53,7 @@ LLM agents, RAG, Evals & tracing, Full-stack development, Python, Coding agents 
 
 ## Education
 
-- MSc in Life Sciences Engineering (Neuroscience & Neuroengineering; coursework in machine learning and deep learning), Swiss Federal Institute of Technology Lausanne (EPFL) (2020–2022)
+- MSc in Life Sciences Engineering (Neuroscience & Neuroengineering; ML and deep learning coursework), Swiss Federal Institute of Technology Lausanne (EPFL) (2020–2022)
 - Bachelor's Degree in Electrical Engineering, Polytechnic of Turin (2017–2020)
 
 ## Projects

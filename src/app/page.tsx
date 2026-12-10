@@ -108,7 +108,7 @@ export default function Page() {
           data-reading-measure="true"
           className={cn(sectionBaseClassName, "gap-y-0")}
         >
-          <h1 className="animate-fade-in-up font-display text-[clamp(2rem,5.2vw,3.25rem)] leading-[1.08] font-medium tracking-tight text-pretty">
+          <h1 className="animate-fade-in-up font-display text-[clamp(2rem,5.2vw,3.25rem)] leading-[1.08] font-medium tracking-tight text-balance">
             {hero.headline.lead}
             <em className="text-accent italic">{hero.headline.emphasis}</em>
             {hero.headline.trail}
@@ -292,8 +292,10 @@ export default function Page() {
           <div
             data-testid="projects-grid"
             className={cn(
-              "grid grid-cols-1 gap-3 print:mx-0 print:grid-cols-2 print:gap-2",
-              projectsFitTheMeasure ? undefined : "lg:grid-cols-2",
+              "grid grid-cols-1 gap-3 print:mx-0 print:gap-2",
+              projectsFitTheMeasure
+                ? undefined
+                : "lg:grid-cols-2 print:grid-cols-2",
             )}
           >
             {homepageProjects.map((project) => (
