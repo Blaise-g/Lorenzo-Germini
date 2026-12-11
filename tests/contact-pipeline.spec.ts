@@ -715,6 +715,53 @@ test.describe("inbound forwarding webhook", () => {
     expect(from.match(/</g)).toHaveLength(1);
   });
 
+  test("control characters decoded from a name or subject never reach a header", async () => {
+    /* RFC 2047 encoded-words: "Bad\u0000\tName" and "Sub\u0000ject\nX-Evil: 1". */
+    const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64");
+    const mailer = fakeMailer({
+      raw: rawMessage(
+        [
+          `From: =?UTF-8?B?${b64("Bad\u0000\tName")}?= <evil@example.com>`,
+          `To: ${CONTACT_INBOX}`,
+          `Subject: =?UTF-8?B?${b64("Sub\u0000ject\nX-Evil: 1")}?=`,
+        ],
+        "Hi",
+      ),
+    });
+
+    const response = await handleInboundWebhook(webhook(receivedEvent()), {
+      env: WEBHOOK_ENV,
+      createMailer: mailer.create,
+    });
+
+    expect(response.status).toBe(200);
+    const { from, subject } = mailer.calls.sent[0].email;
+    for (const value of [from, subject]) {
+      expect(value).not.toMatch(/[\u0000-\u001f\u007f]/);
+    }
+    expect(from).toContain("Bad Name");
+  });
+
+  test("a raw message the parser can't read is still forwarded from Resend's body", async () => {
+    const mailer = fakeMailer({ raw: "not a message" });
+    const PostalMime = (await import("postal-mime")).default;
+    const original = PostalMime.parse;
+    PostalMime.parse = async () => {
+      throw new Error("simulated parse failure");
+    };
+    try {
+      const response = await handleInboundWebhook(webhook(receivedEvent()), {
+        env: WEBHOOK_ENV,
+        createMailer: mailer.create,
+      });
+      expect(response.status).toBe(200);
+      expect(mailer.calls.sent).toHaveLength(1);
+      expect(mailer.calls.sent[0].email.text).toBe("Hello there");
+    } finally {
+      PostalMime.parse = original;
+    }
+  });
+
   test("a failed fetch or send answers 502 so Resend retries", async () => {
     for (const failure of [{ getFails: true }, { sendFails: true }]) {
       const mailer = fakeMailer({ raw: FORM_NOTIFICATION_RAW, ...failure });

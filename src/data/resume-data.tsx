@@ -61,7 +61,7 @@ export const RESUME_DATA: ResumeData = {
       unavailable: "The form isn’t connected right now. Write to",
       failed: "The message didn’t go through. Try again, or write to",
       rateLimited:
-        "Too many messages from this connection. Wait a few minutes, or write to",
+        "The form has taken too many messages for now. Try again later, or write to",
       invalid: "Some fields need another look. If it keeps failing, write to",
     },
   },

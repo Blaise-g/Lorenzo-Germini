@@ -121,6 +121,10 @@ async function decide(
     bareAddress,
   );
   if (!emailId || !recipients.includes(CONTACT_INBOX)) {
+    /* Bcc and list mail land here by design; the log keeps the drop visible. */
+    console.info(
+      `inbound webhook: not forwarding ${emailId || "(no id)"}, ${CONTACT_INBOX} is not in To or Cc`,
+    );
     return { status: "ignored", reason: "recipient" };
   }
 
@@ -153,11 +157,17 @@ async function decide(
       console.error(`inbound webhook: raw ${emailId} failed, ${raw.error}`);
       return { status: "failed", reason: "fetch" };
     }
-    parsed = await PostalMime.parse(raw.value, {
-      attachmentEncoding: "base64",
-    });
+    try {
+      parsed = await PostalMime.parse(raw.value, {
+        attachmentEncoding: "base64",
+      });
+    } catch (error) {
+      /* A message the parser can't read still goes out, from the body Resend
+         already parsed, just without its attachments. */
+      console.error(`inbound webhook: parsing ${emailId} failed, ${error}`);
+    }
     if (
-      parsed.headers.some(
+      parsed?.headers.some(
         ({ key }) => key === FORWARD_MARKER_HEADER.toLowerCase(),
       )
     ) {
@@ -220,7 +230,7 @@ function buildCopy({
   const replyToFallback = received.replyTo.map(bareAddress).filter(Boolean);
 
   const displayName = sanitizeDisplayName(from?.name || originalAddress);
-  const subject = parsed?.subject ?? received.subject ?? "";
+  const subject = stripControls(parsed?.subject ?? received.subject ?? "");
 
   let attachments: OutgoingAttachment[] = (parsed?.attachments ?? []).map(
     (attachment) => ({
@@ -280,14 +290,22 @@ function mailbox(address: Address | undefined) {
   return address && address.address ? address : undefined;
 }
 
+/** Control characters (line breaks, NUL, tab and the rest of C0, plus DEL)
+ *  turned into spaces. A decoded RFC 2047 name or subject can carry them, and
+ *  Resend refuses header values with line breaks or NUL — a refusal every
+ *  webhook retry would repeat. */
+function stripControls(value: string): string {
+  return value.replace(/[\u0000-\u001f\u007f]+/g, " ");
+}
+
 /** A display name inside a quoted string: no quotes, backslashes or line
  *  breaks, so it cannot close the quote or start a header — and no angle
  *  brackets, commas or semicolons, which are legal inside quotes but are what a
  *  lax address parser would split on to find a second address. */
 function sanitizeDisplayName(name: string): string {
   return (
-    name
-      .replace(/["\\\r\n<>,;]/g, "")
+    stripControls(name)
+      .replace(/["\\<>,;]/g, "")
       .trim()
       .slice(0, 80) || "Someone"
   );

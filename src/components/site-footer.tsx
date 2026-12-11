@@ -88,7 +88,10 @@ export function SiteFooter({ measure }: { measure: string }) {
                   />
                 </Suspense>
               </ul>
-              <ul aria-label="Profiles" className="flex gap-x-4">
+              <ul
+                aria-label="Profiles"
+                className="flex flex-wrap gap-x-4 gap-y-5"
+              >
                 {RESUME_DATA.contact.social.map((social) => (
                   <li key={social.name}>
                     <a
