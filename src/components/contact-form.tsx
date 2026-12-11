@@ -33,7 +33,7 @@ const copy = RESUME_DATA.contactPage;
    16px is the iOS zoom floor, and no breakpoint shrinks it. */
 function fieldClass(invalid: boolean) {
   return cn(
-    "placeholder:text-faint mt-2 block min-h-11 w-full border-b-2 bg-transparent px-1 py-2 text-base transition-colors duration-150 ease-out focus-visible:outline-none",
+    "placeholder:text-faint mt-2 block min-h-11 w-full border-b-2 bg-transparent px-0 py-2 text-base transition-colors duration-150 ease-out focus-visible:outline-none",
     invalid ? "border-accent" : "border-border focus-visible:border-accent",
   );
 }
