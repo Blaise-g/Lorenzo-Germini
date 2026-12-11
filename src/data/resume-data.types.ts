@@ -59,6 +59,41 @@ export type ResumeData = {
     /** Only at 4+, and only below the subscribe module (decision 6). */
     archiveLabel: string;
   };
+  /** Every word of `/contact`. The address itself is not in here — it is
+   *  `contact.email`, and the copy composes it in where it appears. */
+  contactPage: {
+    standfirst: string;
+    /** Under 160 characters: route metadata and the unfurl card. */
+    metaDescription: string;
+    addressLabel: string;
+    formHeading: string;
+    /** What a browser without JavaScript sees after posting the form: the route
+     *  redirects to `/contact#contact-<status>` and the page reveals the note
+     *  for that status. Statuses not listed here reuse `failures`. */
+    noScriptNotes: { sent: string; invalid: string };
+    labels: { name: string; email: string; message: string };
+    emailPlaceholder: string;
+    messageHint: string;
+    submit: string;
+    submitting: string;
+    sent: { heading: string; body: string; again: string };
+    errors: {
+      nameEmpty: string;
+      nameTooLong: string;
+      emailEmpty: string;
+      emailInvalid: string;
+      messageEmpty: string;
+      messageTooLong: string;
+    };
+    /** Form-level failures. Each is followed by the address on screen, so a
+     *  visitor always leaves with a working way to reach the inbox. */
+    failures: {
+      unavailable: string;
+      failed: string;
+      rateLimited: string;
+      invalid: string;
+    };
+  };
   /** Every word of homepage prose that is not already a CV field. Centralized
    *  here because the positioning is an experiment (spec §2.6 constraint 9):
    *  rewording the hero must cost one edit in one file, never a JSX hunt. */

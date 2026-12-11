@@ -9,13 +9,11 @@ exactly how much writing there is.
 FORM: Masthead rule, one reading measure, lead treatment over a row list.
 */
 
-import Link from "next/link";
-
 import { BackToTop } from "@/components/back-to-top";
 import { CoverImage } from "@/components/cover-image";
 import { RouteFrame } from "@/components/route-frame";
+import { RouteMasthead } from "@/components/route-masthead";
 import { SubscribeModule } from "@/components/subscribe-module";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { RESUME_DATA } from "@/data/resume-data";
 import { SUBSTACK_ARCHIVE_URL } from "@/lib/substack";
 import { formatEssayDate, type Essay } from "@/lib/substack-feed";
@@ -59,47 +57,7 @@ export function WritingIndex({
   return (
     <RouteFrame measure={WRITING_MEASURE_INSET}>
       <div className="min-h-screen">
-        <div className="border-ink border-b-2">
-          {/* `py-3`, where `pt-12 pb-4 lg:pt-10` stood: the top value was
-            clearance for the fixed toggle, which is inside this row now. */}
-          <header className={cn(WRITING_MEASURE_INSET, "py-3 lg:py-4")}>
-            <div className="flex items-center justify-between gap-8">
-              <Link
-                href="/"
-                data-identity-name="true"
-                className="touch-target font-display text-lg font-semibold tracking-tight underline-offset-4 hover:underline"
-              >
-                {RESUME_DATA.name}
-              </Link>
-              {/* The masthead's other half carries cross-route navigation here
-                rather than the role label: this route has no rail, so it is the
-                only way back to the hub. */}
-              {/* `gap-6` between the links and the toggle, `gap-5` inside the
-                links: see `hub-shell.tsx` — at gap-5 the toggle's 44px hit area
-                crossed `CV`'s. */}
-              <div className="flex items-center gap-6">
-                <nav
-                  aria-label="Site"
-                  className={cn("text-faint flex gap-5 print:hidden", meta)}
-                >
-                  <Link
-                    href="/"
-                    className="touch-target hover:text-accent underline-offset-4 hover:underline"
-                  >
-                    Home
-                  </Link>
-                  <a
-                    href="/cv"
-                    className="touch-target hover:text-accent underline-offset-4 hover:underline"
-                  >
-                    CV
-                  </a>
-                </nav>
-                <ThemeToggle />
-              </div>
-            </div>
-          </header>
-        </div>
+        <RouteMasthead inset={WRITING_MEASURE_INSET} />
 
         <div className={cn(WRITING_MEASURE_INSET, "pb-24")}>
           <div className="max-w-[34rem] pt-12">

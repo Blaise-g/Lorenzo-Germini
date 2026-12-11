@@ -10,5 +10,6 @@ export const routesUsingTheSharedShell = [
   "/",
   "/cv",
   "/writing",
+  "/contact",
   "/route-that-does-not-exist",
 ] as const;

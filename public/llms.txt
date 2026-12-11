@@ -21,6 +21,7 @@ Outside work: sports, side projects, and rabbit holes on tech entrepreneurship a
 - [CV as markdown](https://lorenzogermini.com/cv.md): The same CV as markdown, generated from the profile data
 - [CV PDF](https://lorenzogermini.com/lorenzo-germini-cv.pdf): Downloadable build-synchronized curriculum vitae
 - [Full profile](https://lorenzogermini.com/llms-full.txt): Long-form machine-readable profile with every role, project, and contact detail
+- [Contact](https://lorenzogermini.com/contact): The email address and a contact form; both reach the same inbox
 
 ## When to use this
 
@@ -30,7 +31,7 @@ Good fit for: sitting with business stakeholders to find where AI actually helps
 
 Less good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.
 
-Contact: lorenzo.germini@icloud.com
+Contact: hello@lorenzogermini.com
 
 ## Links
 

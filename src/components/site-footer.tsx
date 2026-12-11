@@ -44,53 +44,68 @@ export function SiteFooter({ measure }: { measure: string }) {
                 areas on a 24px pitch would put each line's target inside its
                 neighbour's — a thumb aimed between two links would fire
                 whichever painted last. */}
-            <ul className="flex flex-wrap gap-x-4 gap-y-5 sm:justify-end">
-              {RESUME_DATA.contact.email ? (
+            {/* Two lists so the profiles wrap as one group: with a single
+                list the last profile ("X") was left alone on its own row at
+                most phone widths. */}
+            <div className="flex flex-wrap gap-x-4 gap-y-5 sm:justify-end">
+              <ul className="flex flex-wrap gap-x-4 gap-y-5 sm:justify-end">
+                {RESUME_DATA.contact.email ? (
+                  <li>
+                    <a
+                      className={footerLinkClass}
+                      href={`mailto:${RESUME_DATA.contact.email}`}
+                    >
+                      Email
+                    </a>
+                  </li>
+                ) : null}
                 <li>
-                  <a
-                    className={footerLinkClass}
-                    href={`mailto:${RESUME_DATA.contact.email}`}
-                  >
-                    Email
+                  <a className={footerLinkClass} href="/contact">
+                    Contact
                   </a>
                 </li>
-              ) : null}
-              {RESUME_DATA.contact.tel ? (
-                <li>
-                  <a
-                    className={footerLinkClass}
-                    href={`tel:${RESUME_DATA.contact.tel}`}
-                  >
-                    Phone
-                  </a>
-                </li>
-              ) : null}
-              {/* Both read the pathname, which is runtime data on a route
+                {RESUME_DATA.contact.tel ? (
+                  <li>
+                    <a
+                      className={footerLinkClass}
+                      href={`tel:${RESUME_DATA.contact.tel}`}
+                    >
+                      Phone
+                    </a>
+                  </li>
+                ) : null}
+                {/* Both read the pathname, which is runtime data on a route
                   with dynamic segments — without a boundary they block the
                   whole page there under Cache Components. Every statically
                   routed page still prerenders them; the fallback is `null`
                   because each link is already conditional on the route, so an
                   absent one is a shape the footer holds anyway. */}
-              <Suspense fallback={null}>
-                <FooterCvLink className={footerLinkClass} />
-                <FooterSubscribeLink
-                  className={footerLinkClass}
-                  href={`${RESUME_DATA.newsletter.url}/subscribe`}
-                />
-              </Suspense>
-              {RESUME_DATA.contact.social.map((social) => (
-                <li key={social.name}>
-                  <a
+                <Suspense fallback={null}>
+                  <FooterCvLink className={footerLinkClass} />
+                  <FooterSubscribeLink
                     className={footerLinkClass}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {social.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+                    href={`${RESUME_DATA.newsletter.url}/subscribe`}
+                  />
+                </Suspense>
+              </ul>
+              <ul
+                aria-label="Profiles"
+                className="flex flex-wrap gap-x-4 gap-y-5"
+              >
+                {RESUME_DATA.contact.social.map((social) => (
+                  <li key={social.name}>
+                    <a
+                      className={footerLinkClass}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {social.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
 
           <p className="text-faint font-mono text-xs">

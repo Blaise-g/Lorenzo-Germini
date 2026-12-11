@@ -25,5 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    {
+      url: new URL("/contact", RESUME_DATA.personalWebsiteUrl).href,
+      lastModified: BUILD_DATE,
+      changeFrequency: "yearly",
+      priority: 0.5,
+    },
   ];
 }
