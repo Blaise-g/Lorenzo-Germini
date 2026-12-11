@@ -134,6 +134,12 @@ async function decide(
   if (sender === FORWARD_SENDER_ADDRESS) {
     return { status: "ignored", reason: "loop" };
   }
+  /* The owner's own mail to the inbox — a reply pressed on a copy, whose
+     Reply-To is the inbox — stays there instead of coming straight back. */
+  if (sender === bareAddress(config.forwardTo)) {
+    console.info(`inbound webhook: not forwarding ${emailId}, sent by owner`);
+    return { status: "ignored", reason: "loop" };
+  }
 
   const mailer = deps.createMailer(config.apiKey);
   const received = await mailer.getReceived(emailId);
@@ -217,9 +223,12 @@ function buildCopy({
   const originalAddress =
     from?.address || bareAddress(received.from) || fallbackFrom;
 
-  /* Reply-To on the copy is where a reply in Gmail goes. The original's own
-     Reply-To wins — it is how the form notification points at the visitor —
-     and its sender otherwise. */
+  /* Who the answer should go to: the original's own Reply-To — how the form
+     notification points at the visitor — and its sender otherwise. The copy is
+     a notification: replies are written from the Resend inbox, so they leave
+     from hello@ and stay on record there. The copy's own Reply-To is the inbox,
+     so a reply pressed by mistake in the private mailbox never reveals it to
+     the sender; it lands back in the inbox instead. */
   const replyTo = [
     ...(parsed?.replyTo ?? []).flatMap((address) =>
       address.address
@@ -240,8 +249,16 @@ function buildCopy({
       contentId: attachment.contentId?.replace(/^<|>$/g, "") || undefined,
     }),
   );
-  let text = parsed?.text ?? received.text;
+  const answerTo =
+    replyTo.length > 0
+      ? replyTo
+      : replyToFallback.length > 0
+        ? replyToFallback
+        : [originalAddress];
+  const banner = `[Reply from the Resend inbox for ${CONTACT_INBOX}. Answer goes to: ${answerTo.join(", ")}]`;
+  let text = `${banner}\n\n${parsed?.text ?? received.text ?? ""}`;
   let html = parsed?.html ?? received.html;
+  if (html) html = `<p>${escapeHtml(banner)}</p>${html}`;
 
   const size = attachments.reduce(
     (total, { content }) => total + content.length,
@@ -257,18 +274,21 @@ function buildCopy({
   return {
     from: `"${displayName} via ${CONTACT_DOMAIN}" <${FORWARD_SENDER_ADDRESS}>`,
     to: [forwardTo],
-    replyTo:
-      replyTo.length > 0
-        ? replyTo
-        : replyToFallback.length > 0
-          ? replyToFallback
-          : [originalAddress],
+    replyTo: [CONTACT_INBOX],
     subject: subject.trim() ? subject : "(no subject)",
     text,
     html,
     headers: { [FORWARD_MARKER_HEADER]: emailId },
     attachments: attachments.length > 0 ? attachments : undefined,
   };
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function header(request: Request, primary: string, fallback: string): string {

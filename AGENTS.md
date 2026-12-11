@@ -93,7 +93,11 @@ published dev value so the suite can run against a server it did not start.
 **Contact mail goes through Resend, and the specs never reach it.** `/contact` posts to
 `POST /api/contact`, which sends one plain-text notification to `hello@lorenzogermini.com`
 with Reply-To set to the visitor. Resend's `email.received` webhook hits
-`POST /api/webhooks/resend`, which forwards a copy to `CONTACT_FORWARD_TO`. It does not use
+`POST /api/webhooks/resend`, which forwards a copy to `CONTACT_FORWARD_TO`. The copy is a
+notification: replies are written from the Resend inbox, so they leave from hello@ and the
+private address never reaches a sender. The copy opens with a line naming who to answer,
+and its Reply-To is hello@, so a reply pressed on it in the private mailbox lands back in
+the inbox; mail from `CONTACT_FORWARD_TO` itself is not forwarded again. It does not use
 `resend.emails.receiving.forward()`, which cannot set Reply-To; it fetches, parses and
 re-sends. Loops are cut by the dedicated `forward@` sender and the
 `X-Lorenzogermini-Forwarded` header. The variables are in `.env.example`. The routes are

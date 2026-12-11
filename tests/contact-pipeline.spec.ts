@@ -638,8 +638,10 @@ test.describe("inbound forwarding webhook", () => {
     expect(mailer.calls.sent).toHaveLength(1);
     const { email, idempotencyKey } = mailer.calls.sent[0];
     expect(email.to).toEqual([FORWARD_TO]);
-    /* Replying in Gmail goes to the person who filled the form. */
-    expect(email.replyTo).toEqual([VISITOR]);
+    /* The copy names who to answer; a reply pressed on it goes back to the
+       inbox, never from the private mailbox to the visitor. */
+    expect(email.replyTo).toEqual([CONTACT_INBOX]);
+    expect(email.text).toContain(`Answer goes to: ${VISITOR}`);
     /* Sent from the forward sender, so if it ever comes back it is dropped. */
     expect(email.from).toContain(`<${FORWARD_SENDER_ADDRESS}>`);
     expect(email.headers).toEqual({ [FORWARD_MARKER_HEADER]: "email_123" });
@@ -679,7 +681,8 @@ test.describe("inbound forwarding webhook", () => {
     );
 
     const { email } = mailer.calls.sent[0];
-    expect(email.replyTo).toEqual(["grace@example.com"]);
+    expect(email.replyTo).toEqual([CONTACT_INBOX]);
+    expect(email.text).toContain("Answer goes to: grace@example.com");
     expect(email.from).toBe(
       `"Grace Hopper via lorenzogermini.com" <${FORWARD_SENDER_ADDRESS}>`,
     );
@@ -756,10 +759,22 @@ test.describe("inbound forwarding webhook", () => {
       });
       expect(response.status).toBe(200);
       expect(mailer.calls.sent).toHaveLength(1);
-      expect(mailer.calls.sent[0].email.text).toBe("Hello there");
+      expect(mailer.calls.sent[0].email.text).toContain("Hello there");
     } finally {
       PostalMime.parse = original;
     }
+  });
+
+  test("the owner's own mail to the inbox stays there, so a mistaken reply can't bounce back", async () => {
+    const mailer = fakeMailer();
+
+    const response = await handleInboundWebhook(
+      webhook(receivedEvent({ from: `Me <${FORWARD_TO}>` })),
+      { env: WEBHOOK_ENV, createMailer: mailer.create },
+    );
+
+    expect(response.status).toBe(200);
+    expect(mailer.calls.sent).toHaveLength(0);
   });
 
   test("a failed fetch or send answers 502 so Resend retries", async () => {
