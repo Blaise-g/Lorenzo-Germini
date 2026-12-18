@@ -24,6 +24,9 @@ export const WEBSITE_ID = new URL("#website", RESUME_DATA.personalWebsiteUrl)
 export const PERSON_REFERENCE = { "@id": PERSON_ID } as const;
 
 export function buildPersonStructuredData(url: string) {
+  const currentRole =
+    RESUME_DATA.work[0]?.end === "Present" ? RESUME_DATA.work[0] : undefined;
+
   return {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -45,11 +48,15 @@ export function buildPersonStructuredData(url: string) {
       "@type": "EducationalOrganization",
       name: education.school,
     })),
-    worksFor: {
-      "@type": "Organization",
-      name: RESUME_DATA.work[0]?.company,
-      url: RESUME_DATA.work[0]?.link,
-    },
+    ...(currentRole
+      ? {
+          worksFor: {
+            "@type": "Organization",
+            name: currentRole.company,
+            url: currentRole.link,
+          },
+        }
+      : {}),
     knowsAbout: RESUME_DATA.skillGroups.flatMap((group) => group.skills),
     knowsLanguage: ["English", "Italian", "French"],
     hasOccupation: {

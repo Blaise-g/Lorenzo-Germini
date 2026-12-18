@@ -437,6 +437,20 @@ test.describe("markdown siblings", () => {
       ).not.toContain("<html");
     });
   }
+
+  test("/writing.md heading matches whether the latest role is ongoing or concluded", async ({
+    request,
+  }) => {
+    const body = await (await request.get("/writing.md")).text();
+
+    if (RESUME_DATA.work[0].end === "Present") {
+      expect(body).toContain("## Currently");
+      expect(body).not.toContain("## Most recently");
+    } else {
+      expect(body).toContain("## Most recently");
+      expect(body).not.toContain("## Currently");
+    }
+  });
 });
 
 test.describe("profile metadata", () => {

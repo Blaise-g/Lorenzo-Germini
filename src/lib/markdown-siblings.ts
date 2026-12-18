@@ -121,18 +121,18 @@ export function renderCvMarkdown(): string {
  * The index itself renders the live germinai feed, which nothing in
  * `RESUME_DATA` holds and no generated file can restate without inventing a
  * cache of its own. So this points at the feed and at the index, and says which
- * one is authoritative. The current role comes along because an agent reading
+ * one is authoritative. The latest role comes along because an agent reading
  * only this file should still know who is writing.
  */
 export function renderWritingMarkdown(): string {
   const { newsletter, writingPage } = RESUME_DATA;
-  const [currentRole] = RESUME_DATA.work;
+  const [latestRole] = RESUME_DATA.work;
 
   return document([
     `# ${RESUME_DATA.name} — Writing`,
     ...identityCore(),
-    "## Currently",
-    roleBlock(currentRole),
+    latestRole.end === "Present" ? "## Currently" : "## Most recently",
+    roleBlock(latestRole),
     "## Writing",
     writingPage.standfirst,
     lines([

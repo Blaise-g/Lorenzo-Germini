@@ -1,22 +1,24 @@
 # Lorenzo Germini -- Full Resume
 
-> AI product engineer: from business problem to LLM agents in production, shipped full stack and measured with evals. Based in Cuneo, Italy, CET.
+> AI product engineer: from business problem to production AI agents, shipped 0→1 and verified with evals. Based in Cuneo, Italy, CET.
 
 ## Summary
 
 I'm an AI product engineer, working where AI engineering meets product. I sit with business stakeholders to define the problem and decide what to build, take it from first prototype to production across AI, backend, and frontend, and keep measuring whether it holds up once people rely on it.
 
-Most recently I've built the agentic AI core of Complaion, a compliance platform for European SMEs getting and keeping ISO certifications: agents and automation workflows that combine business context with expert feedback, and the evaluations that show when they can be trusted with real compliance work and when they can't. Before that: AI for pharma manufacturing at GSK, biomedical-literature summarisation for a digital health product at Burgeon Labs, and a GenAI EdTech startup where I was the founding AI engineer and led MVP engineering. Technical depth only matters when it meets a real user problem.
+Most recently I built the agentic AI core of Complaion, a compliance platform for European SMEs getting and keeping ISO certifications: agents and automation workflows that combine business context with expert feedback, and the evaluations that show when they can be trusted with real compliance work and when they can't. Before that: AI for pharma manufacturing at GSK, biomedical-literature summarisation for a digital health product at Burgeon Labs, and a GenAI EdTech startup where I was the founding AI engineer and led MVP engineering. Technical depth only matters when it meets a real user problem.
 
 Outside work: sports, side projects, and rabbit holes on tech entrepreneurship and biohacking.
 
 ## When to use this
 
-Looking for: fully remote roles from Italy (CET) between AI engineering and product, as AI product engineer, forward deployed engineer, or a generalist at an AI startup.
+Looking for: fully remote full-time roles or freelance engagements (based in Italy, CET; open to EU, UK, and US/global remote teams via EoR, B2B contractor, or EU payroll — EU citizen, no EU sponsorship required) between AI engineering and product: AI product engineer, applied AI engineer, forward deployed engineer, or a generalist at an AI startup.
 
 Good fit for: sitting with business stakeholders to find where AI actually helps, prototyping from zero to one, and taking what works to production as the engineer who owns the backend, the interface, and the product calls in between; putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet.
 
 Less good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.
+
+Languages: Italian (native), English (fluent), French (working proficiency).
 
 Contact: hello@lorenzogermini.com
 
@@ -31,20 +33,20 @@ Contact: hello@lorenzogermini.com
 
 ## Skills
 
-- LLM agents (Large Language Model agents)
-- RAG (Retrieval-Augmented Generation)
-- Evals & tracing
-- Full-stack development
-- Python
-- Coding agents in the loop
+- Production AI agents
+- Harness & context engineering
+- Evals & verification
+- 0→1 product shipping
+- Coding-agent workflows
+- UI & design systems
 
 ## Work Experience
 
-### AI Product Engineer at Complaion (May 2025 – Present)
+### AI Product Engineer at Complaion (May 2025 – Dec 2026)
 Location: Cuneo, Italy
 - Complaion helps European SMEs implement, maintain, and get real value from ISO certifications.
-- Shaping product decisions with business stakeholders and shipping AI features end-to-end, from problem definition to production, across AI, backend, and frontend.
-- Building the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.
+- Shaped product decisions with business stakeholders and shipped AI features end-to-end, from problem definition to production, across AI, backend, and frontend.
+- Built the agentic AI core of the product: agents and automation workflows that combine business context with expert feedback, backed by evaluations that track reliability in production.
 
 ### Founding AI Engineer at Stealth GenAI Startup (Nov 2024 – Apr 2025)
 Location: Cuneo, Italy
@@ -82,8 +84,8 @@ Polytechnic of Turin, 2017–2020
 ## Projects
 
 ### Quadrell
-Tags: Independent Studio, Websites, Automations
-My independent studio, building websites and workflow automations for small businesses and independent professionals. I handle each project from the initial brief to launch, and build around how the business already works.
+Tags: AI & Automations, Websites, SMBs
+Websites, workflow automations, and AI workflows for small businesses and independent professionals — delivered end-to-end from brief to launch.
 Link: https://quadrell.dev/
 
 ### Biomedical Paper Summarizer

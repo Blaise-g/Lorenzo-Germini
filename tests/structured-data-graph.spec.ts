@@ -10,7 +10,11 @@
 import { expect, test } from "@playwright/test";
 
 import { RESUME_DATA } from "@/data/resume-data";
-import { PERSON_ID, WEBSITE_ID } from "@/lib/person-structured-data";
+import {
+  buildPersonStructuredData,
+  PERSON_ID,
+  WEBSITE_ID,
+} from "@/lib/person-structured-data";
 import { CANONICAL_ORIGIN } from "@/lib/site-hosts";
 
 import {
@@ -118,29 +122,61 @@ test.describe("the structured-data graph", () => {
      much the point as the `url` is — #115 rules out a `contactPoint` or a
      `PostalAddress` here, because that is publishing an employer's contact
      details on a personal site, and only an exact shape fails when a fourth
-     field appears. */
+     field appears. When the latest role has ended (`end !== "Present"`),
+     `worksFor` must be omitted so crawlers do not read a former employer as
+     current. */
   for (const route of personRoutes) {
-    test(`${route} names the employer with a resolvable url and nothing else`, async ({
+    test(`${route} emits worksFor only for a current role`, async ({
       page,
     }) => {
       await page.goto(route);
       const person = await personStructuredData(page);
 
-      expect(person.worksFor).toEqual({
-        "@type": "Organization",
-        name: RESUME_DATA.work[0].company,
-        url: RESUME_DATA.work[0].link,
-      });
+      if (RESUME_DATA.work[0].end === "Present") {
+        expect(person.worksFor).toEqual({
+          "@type": "Organization",
+          name: RESUME_DATA.work[0].company,
+          url: RESUME_DATA.work[0].link,
+        });
 
-      /* `link` is empty on the work entries with no public site, so equality
-         against the data alone would pass on `url: ""` — present, and not
-         something an agent can follow. */
-      expect(
-        person.worksFor.url,
-        "the employer url should be absolute",
-      ).toMatch(/^https:\/\/\S+$/);
+        /* `link` is empty on the work entries with no public site, so equality
+           against the data alone would pass on `url: ""` — present, and not
+           something an agent can follow. */
+        expect(
+          person.worksFor?.url,
+          "the employer url should be absolute",
+        ).toMatch(/^https:\/\/\S+$/);
+      } else {
+        expect(person).not.toHaveProperty("worksFor");
+      }
     });
   }
+
+  test("buildPersonStructuredData includes worksFor only when the latest role is Present", () => {
+    const latestRole = RESUME_DATA.work[0] as { end: string; link: string };
+    const originalEnd = latestRole.end;
+    const originalLink = latestRole.link;
+    try {
+      latestRole.end = "Present";
+      latestRole.link = "https://www.complaion.com/";
+      const ongoing = buildPersonStructuredData(RESUME_DATA.personalWebsiteUrl);
+      expect(ongoing.worksFor).toEqual({
+        "@type": "Organization",
+        name: RESUME_DATA.work[0].company,
+        url: "https://www.complaion.com/",
+      });
+      expect(ongoing.worksFor?.url).toMatch(/^https:\/\/\S+$/);
+
+      latestRole.end = "Dec 2026";
+      const concluded = buildPersonStructuredData(
+        RESUME_DATA.personalWebsiteUrl,
+      );
+      expect(concluded).not.toHaveProperty("worksFor");
+    } finally {
+      latestRole.end = originalEnd;
+      latestRole.link = originalLink;
+    }
+  });
 
   test("no reference points at a node the site never defines", async ({
     page,
