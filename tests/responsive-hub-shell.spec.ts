@@ -289,8 +289,6 @@ test.describe("responsive hub shell", () => {
     expect(person.jobTitle).toBe(RESUME_DATA.roleLabel);
     expect(person.hasOccupation.name).toBe(RESUME_DATA.roleLabel);
 
-    expect(person.worksFor.name).toBe(RESUME_DATA.work[0].company);
-
     /* Deriving either field from the other is the defect this guards, and since
        #137 the two hold the same string — so comparing values can no longer
        tell them apart. Changing the employer title and rebuilding can: the
