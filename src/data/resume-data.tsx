@@ -25,20 +25,20 @@ export const RESUME_DATA: ResumeData = {
   name: "Lorenzo Germini",
   initials: "LG",
   location: "Cuneo, Italy, CET",
-  roleLabel: "AI Product Engineer",
+  roleLabel: "Product Builder & AI Engineer",
   newsletter: {
     name: "germinai",
     url: "https://lorenzogermini.substack.com",
   },
   about:
-    "AI product engineer: from business problem to production AI agents, shipped 0→1 and verified with evals",
+    "Product builder & AI engineer: owning products 0→1 across business, UX, and production AI agents, verified with evals",
   summary:
-    "I'm an AI product engineer, working where AI engineering meets product. I sit with business stakeholders to define the problem and decide what to build, take it from first prototype to production across AI, backend, and frontend, and keep measuring whether it holds up once people rely on it.\n\nMost recently I built the agentic AI core of Complaion, a compliance platform for European SMEs getting and keeping ISO certifications: agents and automation workflows that combine business context with expert feedback, and the evaluations that show when they can be trusted with real compliance work and when they can't. Before that: AI for pharma manufacturing at GSK, biomedical-literature summarisation for a digital health product at Burgeon Labs, and a GenAI EdTech startup where I was the founding AI engineer and led MVP engineering. Technical depth only matters when it meets a real user problem.\n\nOutside work: sports, side projects, and rabbit holes on tech entrepreneurship and biohacking.",
+    "I'm a product builder and AI engineer, working end-to-end where business, UX, and AI engineering meet. I sit with stakeholders to define what to build, take products from zero to one across design, backend, frontend, and AI agents using coding-agent workflows, and verify that they hold up in production with evals.\n\nMost recently I built the agentic AI core of Complaion, a compliance platform for European SMEs getting and keeping ISO certifications: agents and automation workflows that combine business context with expert feedback, and the evaluations that show when they can be trusted with real compliance work and when they can't. Before that: AI for pharma manufacturing at GSK, biomedical-literature summarisation for a digital health product at Burgeon Labs, and a GenAI EdTech startup where I was the founding AI engineer and led MVP engineering. Technical depth only matters when it meets a real user problem.\n\nOutside work: sports, side projects, and rabbit holes on tech entrepreneurship and biohacking.",
   agentGuidance:
-    "Looking for: fully remote full-time roles or freelance engagements (based in Italy, CET; open to EU, UK, and US/global remote teams via EoR, B2B contractor, or EU payroll — EU citizen, no EU sponsorship required) between AI engineering and product: AI product engineer, applied AI engineer, forward deployed engineer, or a generalist at an AI startup.\n\nGood fit for: sitting with business stakeholders to find where AI actually helps, prototyping from zero to one, and taking what works to production as the engineer who owns the backend, the interface, and the product calls in between; putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet.\n\nLess good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.\n\nLanguages: Italian (native), English (fluent), French (working proficiency).",
-  metaTitle: "Lorenzo Germini | AI Product Engineer",
+    "Looking for: fully remote full-time roles or freelance engagements (based in Italy, CET; open to EU, UK, and US/global remote teams via EoR, B2B contractor, or EU payroll — EU citizen, no EU sponsorship required) as a product builder, AI product engineer, applied AI engineer, forward deployed engineer, or founding generalist at an AI startup.\n\nGood fit for: sitting with business stakeholders to find where AI actually helps, prototyping from zero to one, and taking what works to production as the engineer who owns the backend, the interface, and the product calls in between; putting LLM agents into production where being wrong is expensive (regulated documentation, compliance, health, pharma manufacturing); building the eval and tracing harness for an AI system that already ships but nobody trusts yet.\n\nLess good fit for: research roles with no product surface, ML infrastructure work that ends at the model, or anything where shipping to real users is somebody else's problem.\n\nLanguages: Italian (native), English (fluent), French (working proficiency).",
+  metaTitle: "Lorenzo Germini | Product Builder & AI Engineer",
   metaDescription:
-    "AI product engineer: production AI agents, evals & agentic engineering, shipped 0→1 from business problem to release. Remote roles & freelance (CET).",
+    "Product builder & AI engineer: owning products 0→1 across business, UX, production AI agents & evals. Open to remote roles & freelance (CET).",
   writingPage: {
     standfirst:
       "Field notes, mostly from building with AI and the people building on it. No definitive guides. The advice changes every two days anyway. Published on germinai.",
@@ -50,7 +50,7 @@ export const RESUME_DATA: ResumeData = {
     standfirst:
       "Roles, projects, or a reply to something I wrote. Email me directly or use the form; both land in the same inbox, and I answer from that address.",
     metaDescription:
-      "Get in touch with Lorenzo Germini, AI product engineer: email him directly or send a message through the form.",
+      "Get in touch with Lorenzo Germini, product builder & AI engineer: email him directly or send a message through the form.",
     addressLabel: "Email",
     formHeading: "Or send a message",
     noScriptNotes: {
@@ -94,7 +94,7 @@ export const RESUME_DATA: ResumeData = {
       subhead:
         "Most recently, the AI engine behind Complaion, a compliance platform for ISO certifications: LLM agents doing real compliance work in the background, and the evals that show when they can't be trusted.",
       openTo:
-        "Open to remote roles & freelance (CET): AI product engineer, forward deployed engineer, or a generalist at an AI startup.",
+        "Open to remote roles & freelance (CET): product builder, AI product engineer, or founding generalist at an AI startup.",
       cta: "Read the field notes ↓",
     },
     writing: {
@@ -127,7 +127,7 @@ export const RESUME_DATA: ResumeData = {
   personalWebsiteUrl: CANONICAL_ORIGIN,
   contact: {
     email: "hello@lorenzogermini.com",
-    xHandle: "@spleenboi_",
+    xHandle: "@_germinai",
     social: [
       {
         name: "GitHub",
@@ -141,7 +141,7 @@ export const RESUME_DATA: ResumeData = {
       },
       {
         name: "X",
-        url: "https://twitter.com/spleenboi_",
+        url: "https://x.com/_germinai",
         icon: XIcon,
       },
     ],

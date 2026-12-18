@@ -28,7 +28,7 @@ import { buildPersonStructuredData } from "@/lib/person-structured-data";
 import { cn, displayUrl } from "@/lib/utils";
 
 const cvUrl = new URL("/cv", RESUME_DATA.personalWebsiteUrl).href;
-const cvDescription = `CV of ${RESUME_DATA.name}, AI product engineer: production AI agents, evals & agentic engineering, 0→1 shipping. Experience, projects, education, skills.`;
+const cvDescription = `CV of ${RESUME_DATA.name}, product builder & AI engineer: 0→1 product shipping, production AI agents & evals. Experience, projects, education, skills.`;
 
 export const metadata: Metadata = {
   title: { absolute: "Lorenzo-Germini-CV" },
