@@ -54,7 +54,7 @@ test.describe("route-shared semantic shell", () => {
     const socialDestinations = {
       GitHub: "https://github.com/Blaise-g",
       LinkedIn: "https://www.linkedin.com/in/lorenzogermini/",
-      X: "https://twitter.com/spleenboi_",
+      X: "https://x.com/_germinai",
     };
     for (const [name, href] of Object.entries(socialDestinations)) {
       await expect(
